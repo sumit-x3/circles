@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getCurrentUser } from "@/app/actions/auth";
 import { redirect } from "next/navigation";
 import { getCurrentUserId } from "@/lib/user";
@@ -110,11 +111,13 @@ export default async function ProfilePage() {
           {photos.map((photo) => (
             <div key={photo.id} className="group">
               <div className="overflow-hidden rounded-xl bg-[#1d1c1a]">
-                <img
+                <Image
                   src={`https://images.unsplash.com/${photo.image}?auto=format&fit=crop&w=700&q=85`}
                   alt={photo.caption}
                   loading="lazy"
-                  className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
+                  className="aspect-square w-full h-auto object-cover transition duration-500 group-hover:scale-105"
+                  height={700}
+                  width={700}
                 />
               </div>
 

@@ -1,4 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
+import { getUploadedImages } from "@/app/actions/blob";
+import BlobUpload from "@/components/BlobUpload";
+import { connection } from "next/server";
 
 const posts = [
   {
@@ -75,7 +79,9 @@ const posts = [
   },
 ];
 
-export default function DiscoverPage() {
+export default async function DiscoverPage() {
+  await connection();
+  const images = await getUploadedImages();
   return (
     <div className="mx-auto max-w-[1500px] px-6 py-12 md:px-10 md:py-16">
       {/* Page Heading */}
@@ -96,6 +102,7 @@ export default function DiscoverPage() {
         </div>
 
         <div className="text-sm text-zinc-500">
+          <BlobUpload />
           <span className="text-[#f4f0e8]">{posts.length}</span> moments shared
         </div>
       </section>
@@ -150,6 +157,29 @@ export default function DiscoverPage() {
           </article>
         ))}
       </section>
+
+      {/* uploaded images */}
+      {images.length === 0 ? (
+        <p className="py-20 text-center text-zinc-500">
+          No photographs yet. Upload your first one!
+        </p>
+      ) : (
+        <div className="columns-2 gap-4 sm:columns-3 md:columns-4">
+          {images.map((image) => (
+            <div
+              key={image.pathname}
+              className="mb-4 overflow-hidden rounded-xl"
+            >
+              <img
+                src={`data:${image.contentType};base64,${image.base64}`}
+                alt="Uploaded photograph"
+                className="w-full rounded-xl"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Footer */}
       <div className="mt-12 border-t border-zinc-800 py-8 text-center">
