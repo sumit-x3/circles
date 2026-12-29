@@ -13,7 +13,7 @@ model User {
 
 model Post {
   id        Int      @id @default(autoincrement())
-  caption   String   @db.VarChar(500)
+  caption   Varchar(500)
   imagePath String
   author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId  Int

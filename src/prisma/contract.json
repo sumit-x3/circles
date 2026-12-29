@@ -26,11 +26,14 @@
                   "kind": "scalar"
                 }
               },
-              "content": {
-                "nullable": true,
+              "caption": {
+                "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 500
+                  }
                 }
               },
               "createdAt": {
@@ -50,7 +53,7 @@
                   "kind": "scalar"
                 }
               },
-              "title": {
+              "imagePath": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -91,8 +94,8 @@
                 "authorId": {
                   "column": "authorId"
                 },
-                "content": {
-                  "column": "content"
+                "caption": {
+                  "column": "caption"
                 },
                 "createdAt": {
                   "column": "createdAt"
@@ -100,8 +103,8 @@
                 "id": {
                   "column": "id"
                 },
-                "title": {
-                  "column": "title"
+                "imagePath": {
+                  "column": "imagePath"
                 },
                 "updatedAt": {
                   "column": "updatedAt"
@@ -169,7 +172,23 @@
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "posts": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "authorId"
+                  ]
+                },
+                "to": {
+                  "model": "Post",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
                 "createdAt": {
@@ -214,10 +233,13 @@
                   "dataType": "pg/int4",
                   "nullable": false
                 },
-                "content": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
+                "caption": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 500
+                  }
                 },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -240,7 +262,7 @@
                   },
                   "nullable": false
                 },
-                "title": {
+                "imagePath": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -259,6 +281,7 @@
                   "index": {
                     "name": "Post_authorId_idx_e47547ed"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "authorId"
@@ -370,7 +393,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "1974263d45eb350699273ef706ed04c21b20122c7546847c2f5e470d024639b1"
+    "storageHash": "54089e5b0d40332a473eacaec0a66e431e9a64f6ccd64886fcfe00b7523d691b"
   },
   "execution": {
     "executionHash": "0ff7f5c55037616d53a67c7c581c1178658b41c7a674a85dd59fc3b8f9dd8a49",
@@ -467,11 +490,15 @@
       "forShare": true,
       "forUpdate": true,
       "insertOnConflictSkip": true,
+      "insertOnConflictTarget": true,
       "insertOnConflictWithoutTarget": true,
+      "jsonAgg": true,
+      "jsonAggWithoutTruncation": true,
       "lateral": true,
       "lockNowait": true,
       "lockOf": true,
       "lockSkipLocked": true,
+      "outerReferencesInDerivedTables": true,
       "returning": true,
       "scalarList": true
     }
