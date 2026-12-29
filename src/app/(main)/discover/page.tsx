@@ -170,10 +170,12 @@ export default async function DiscoverPage() {
               key={image.pathname}
               className="mb-4 overflow-hidden rounded-xl"
             >
-              <img
+              <Image
                 src={`data:${image.contentType};base64,${image.base64}`}
                 alt="Uploaded photograph"
-                className="w-full rounded-xl"
+                className="w-full h-auto rounded-xl"
+                width={400}
+                height={400}
                 loading="lazy"
               />
             </div>
