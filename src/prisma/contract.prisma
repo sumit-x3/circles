@@ -1,38 +1,22 @@
 // use prisma-8
 
-
 model User {
   id        Int      @id @default(autoincrement())
   email     String   @unique
   username  String?  @unique
   name      String?
   password  String
+  posts     Post[]
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
-
-
-// use prisma-8
-
-
-model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  username  String?  @unique
-  name      String?
-  password  String
-  createdAt DateTime @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
-}
-
 
 model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
+  id        Int      @id @default(autoincrement())
+  caption   String   @db.VarChar(500)
+  imagePath String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
+  createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
-
